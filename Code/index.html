@@ -5,10 +5,11 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Carto Strava</title>
         <link rel="stylesheet" href="style.css">
-         <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
      crossorigin=""/>
-         <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        <link rel="icon" href="img/icon.jpg">
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
      crossorigin=""></script>
     </head>
@@ -19,10 +20,38 @@
         <div id="map"></div>
     </body>
     <script>
-var map = L.map('map').setView([51.505, -0.09], 13);
+var map = L.map('map').setView([51.505, -0.09], 5);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
     attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
 }).addTo(map);
+
+// Récuperation des données de strava 
+import StravaApiV3 from 'strava_api_v3'
+
+// Configuration du token OAuth
+const client = StravaApiV3.ApiClient.instance;
+client.authentications['strava_oauth'].accessToken = '960b5336d78109e66a685917824f443aa6e11179';
+
+// API activités
+const activitiesApi = new StravaApiV3.ActivitiesApi();
+
+// Options
+const opts = {
+    page: 1,
+    perPage: 30
+};
+
+// Callback
+const callback = (error, data, response) => {
+    if (error) {
+        console.error(error);
+    } else {
+        console.log(data);
+    }
+};
+
+// Récupération des activités
+activitiesApi.getLoggedInAthleteActivities(opts, callback);
     </script>
 </html>
